@@ -1,0 +1,47 @@
+# Ejercicio 10 - LAMP completo en lamp.tungtungsaur.es
+# web: mi imagen (Debian + Apache + PHP) publicada a través de Nginx Proxy Manager
+# db:  MariaDB en una red interna, sin salida a Internet y sin contacto con el proxy
+services:
+  web:
+    image: alex157879/p12-lamp:1.1
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: p12
+      DB_USER: p12
+      DB_PASS: ${DB_PASS}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      proxy:
+        aliases:
+          - p12-lamp        # nombre por el que lo encuentra NPM
+      backend:
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: p12
+      MARIADB_USER: p12
+      MARIADB_PASSWORD: ${DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+
+volumes:
+  db-data:
+
+networks:
+  proxy:
+    external: true
+  backend:
+    internal: true

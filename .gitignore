@@ -1,0 +1,6 @@
+# Nunca se suben contraseñas ni datos de los contenedores
+.env
+*.passwd
+data/
+db/
+letsencrypt/
