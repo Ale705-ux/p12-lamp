@@ -1,5 +1,10 @@
 # Manual de despliegue · p12-lamp
 
+> **Dominios actualizados (noviembre de 2026).** Este despliegue se hizo con los dominios de la práctica, que son los que aparecen en los ficheros y en el manual. Ahora está publicado en el dominio de mi empresa, **ereborsystems.com** (Erebor Systems):
+>
+> - `lamp.tungtungsaur.es` → https://lamp.ereborsystems.com
+
+
 Este manual explica, paso a paso y fichero a fichero, cómo se ha construido y desplegado la imagen **LAMP** de la Práctica 12. Está pensado para poder repetirlo desde cero sin saber Docker de antemano: cada paso dice **qué** se hace y **por qué**.
 
 **Índice**

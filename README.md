@@ -1,8 +1,13 @@
 # p12-lamp · Imagen LAMP propia en Docker
 
+> **Dominios actualizados (noviembre de 2026).** Este despliegue se hizo con los dominios de la práctica, que son los que aparecen en los ficheros y en el manual. Ahora está publicado en el dominio de mi empresa, **ereborsystems.com** (Erebor Systems):
+>
+> - `lamp.tungtungsaur.es` → https://lamp.ereborsystems.com
+
+
 Imagen Docker **LAMP** hecha desde cero: **L**inux (Debian 13), **A**pache 2.4 y **P**HP 8.4 en la misma imagen. La base de datos, la **M** (MariaDB 11), va en su propio contenedor. Es el proyecto de los ejercicios 8, 9 y 10 de la Práctica 12 de 2º ASIR (*SRI & SAD, qué bonita unión*).
 
-- **Web en funcionamiento:** https://lamp.tungtungsaur.es
+- **Web en funcionamiento:** https://lamp.ereborsystems.com
 - **Imagen en Docker Hub:** https://hub.docker.com/r/alex157879/p12-lamp (etiquetas `1.0`, `1.1` y `latest`)
 - **Manual de despliegue paso a paso:** [MANUAL.md](MANUAL.md)
 
