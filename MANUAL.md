@@ -14,7 +14,7 @@ Este manual explica, paso a paso y fichero a fichero, cómo se ha construido y d
 8. [Publicarla con dominio y HTTPS](#8-publicarla-con-dominio-y-https)
 9. [El código QR de GitHub](#9-el-código-qr-de-github)
 10. [Actualizar a una versión nueva sin cortar nada](#10-actualizar-a-una-versión-nueva-sin-cortar-nada)
-11. [Problemas que me encontré y cómo los resolví](#11-problemas-que-me-encontré-y-cómo-los-resolví)
+11. [⚠️ Avisos: errores que me encontré](#11-️-avisos-errores-que-me-encontré)
 
 ---
 
@@ -40,7 +40,7 @@ Navegador ──HTTPS──> Nginx Proxy Manager ──HTTP──> contenedor we
 
 ## 2. Requisitos
 
-- **Para construir la imagen:** cualquier equipo con Docker. Yo la construí en una máquina virtual Windows 11 con Docker Desktop (ver el apartado 11 para los problemas de WSL y de virtualización).
+- **Para construir la imagen:** cualquier equipo con Docker. Yo la construí en una máquina virtual Windows 11 con Docker Desktop (los problemas de WSL y de virtualización están en la sección de avisos).
 - **Para desplegarla:** un servidor Linux con Docker y Docker Compose. En mi caso, un VPS Debian 13.
 - **Una cuenta en Docker Hub** para subir la imagen.
 - **Opcional:** un dominio y un proxy inverso (Nginx Proxy Manager) para publicarla con HTTPS.
@@ -507,15 +507,44 @@ docker compose up -d --no-deps web       # recrea SOLO el contenedor web
 
 `--no-deps web` recrea únicamente el servicio `web`: MariaDB sigue funcionando y no se pierde ninguna visita, y el resto de stacks del servidor ni se enteran.
 
-## 11. Problemas que me encontré y cómo los resolví
+## 11. ⚠️ Avisos: errores que me encontré
 
-| Problema | Causa | Solución |
-|---|---|---|
-| WSL no se instala: no resuelve nombres | La VM tenía una IP fija de otra red y una puerta de enlace inválida | Volver a DHCP en el adaptador (red NAT de VMware) |
-| Docker Desktop: *Virtual Machine Platform is not enabled* | Características de Windows pendientes de reinicio | Reiniciar tras `wsl --install --no-distribution` |
-| Docker Desktop: *Nested virtualization is not available* | Windows va dentro de VMware y WSL 2 es otra VM dentro | En VMware, con la VM apagada: Procesadores → *Virtualizar Intel VT-x/EPT o AMD-V/RVI* |
-| La página cuenta visitas que no son mías | El portal de proyectos comprobaba la web principal cada 20 s, y cada carga de `index.php` suma una visita | El portal consulta ahora `health.php`, que no registra nada |
-| Visitas "Otro" sin haber entrado nadie | Bots que encuentran el dominio en los registros públicos de certificados | Normal en cualquier web pública |
+Esta sección reúne, aparte del manual, los errores que me encontré durante el despliegue. Cada aviso dice qué se ve, por qué pasa y cómo se soluciona, para reconocerlo rápido si vuelve a salir.
+
+> [!WARNING]
+> **WSL no se instala: no resuelve nombres**
+>
+> **Por qué pasa:** La VM tenía una IP fija de otra red y una puerta de enlace inválida
+>
+> **Solución:** Volver a DHCP en el adaptador (red NAT de VMware)
+
+> [!WARNING]
+> **Docker Desktop: *Virtual Machine Platform is not enabled***
+>
+> **Por qué pasa:** Características de Windows pendientes de reinicio
+>
+> **Solución:** Reiniciar tras `wsl --install --no-distribution`
+
+> [!WARNING]
+> **Docker Desktop: *Nested virtualization is not available***
+>
+> **Por qué pasa:** Windows va dentro de VMware y WSL 2 es otra VM dentro
+>
+> **Solución:** En VMware, con la VM apagada: Procesadores → *Virtualizar Intel VT-x/EPT o AMD-V/RVI*
+
+> [!WARNING]
+> **La página cuenta visitas que no son mías**
+>
+> **Por qué pasa:** El portal de proyectos comprobaba la web principal cada 20 s, y cada carga de `index.php` suma una visita
+>
+> **Solución:** El portal consulta ahora `health.php`, que no registra nada
+
+> [!WARNING]
+> **Visitas "Otro" sin haber entrado nadie**
+>
+> **Por qué pasa:** Bots que encuentran el dominio en los registros públicos de certificados
+>
+> **Solución:** Normal en cualquier web pública
 
 ---
 
